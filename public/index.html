@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Skeld Mystery: Past Tense Interrogation</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="/socket.io/socket.io.js"></script>
+</head>
+<body>
+
+  <!-- Main 16:9 Game Container -->
+  <div id="game-container">
+    
+    <!-- Cinematic Fade Black Curtain -->
+    <div id="black-curtain"></div>
+
+    <!-- Background Space & Spaceship Layers -->
+    <div class="bg-stars"></div>
+    <img src="/assets/amongus/cut sprites/spaceship/sprite-1-1.png" class="bg-layer" alt="Spaceship Background" onerror="this.style.opacity='0.2'">
+
+    <!-- Toast Notification -->
+    <div id="notification-toast">Warna sudah dipilih oleh laptop lain!</div>
+
+    <!-- SCREEN 1: LOBBY & COLOR SELECTION -->
+    <div id="screen-lobby" class="screen active">
+      
+      <!-- Top Title Header -->
+      <div class="game-header">
+        <h1 class="game-title">THE SKELD MYSTERY</h1>
+        <p class="game-subtitle">Past Tense Detective Investigation</p>
+        <div class="team-pill">
+          <span class="pulse-dot"></span>
+          <span id="player-team-label">Connecting to server...</span>
+        </div>
+      </div>
+
+      <!-- Center: 4 Color Cards Selection -->
+      <div class="selection-container">
+        <div class="prompt-text">🚀 Select Your Crewmate Color</div>
+        
+        <div class="color-cards-grid">
+          
+          <!-- RED CARD -->
+          <div class="color-card" id="card-red" data-color="red">
+            <span class="card-status-badge">AVAILABLE</span>
+            <div class="sprite-wrapper">
+              <canvas class="crewmate-canvas" data-color="red" width="130" height="160"></canvas>
+            </div>
+            <div class="color-label label-red">RED</div>
+            <div class="laptop-owner-text" id="owner-red">Available</div>
+          </div>
+
+          <!-- BLUE CARD -->
+          <div class="color-card" id="card-blue" data-color="blue">
+            <span class="card-status-badge">AVAILABLE</span>
+            <div class="sprite-wrapper">
+              <canvas class="crewmate-canvas" data-color="blue" width="130" height="160"></canvas>
+            </div>
+            <div class="color-label label-blue">BLUE</div>
+            <div class="laptop-owner-text" id="owner-blue">Available</div>
+          </div>
+
+          <!-- GREEN CARD -->
+          <div class="color-card" id="card-green" data-color="green">
+            <span class="card-status-badge">AVAILABLE</span>
+            <div class="sprite-wrapper">
+              <canvas class="crewmate-canvas" data-color="green" width="130" height="160"></canvas>
+            </div>
+            <div class="color-label label-green">GREEN</div>
+            <div class="laptop-owner-text" id="owner-green">Available</div>
+          </div>
+
+          <!-- YELLOW CARD -->
+          <div class="color-card" id="card-yellow" data-color="yellow">
+            <span class="card-status-badge">AVAILABLE</span>
+            <div class="sprite-wrapper">
+              <canvas class="crewmate-canvas" data-color="yellow" width="130" height="160"></canvas>
+            </div>
+            <div class="color-label label-yellow">YELLOW</div>
+            <div class="laptop-owner-text" id="owner-yellow">Available</div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Footer: Server Status & Ready Button -->
+      <div class="lobby-footer">
+        <div class="server-status-info">
+          <div class="connected-count" id="lobby-count-text">Connected: 1 / 4 Laptops</div>
+          <div class="host-waiting-msg" id="lobby-subtext">Choose a color to unlock the READY button</div>
+        </div>
+        <button id="btn-ready" class="btn-ready" disabled>READY</button>
+      </div>
+
+    </div>
+
+    <!-- SCREEN 2: INTRO & ROLE REVEAL (SHHH + CREWMATE LINEUP) -->
+    <div id="screen-intro" class="screen">
+      
+      <!-- Phase A: SHHH... -->
+      <div id="phase-shhh">
+        <div class="shhh-stage">
+          <img src="/assets/amongus/cut sprites/shhh/sprite-2-1.png" class="shhh-sunburst" alt="Sunburst">
+          <img src="/assets/amongus/cut sprites/shhh/sprite-1-1.png" class="shhh-body" alt="Shhh Crewmate">
+          <img src="/assets/amongus/cut sprites/shhh/sprite-1-2.png" class="shhh-hand" alt="Shhh Finger">
+        </div>
+        <div class="shhh-text">SHHHHH!</div>
+      </div>
+
+      <!-- Phase B: Role Reveal (There is 1 Impostor among us) -->
+      <div id="phase-reveal">
+        <!-- Gear settings icon matching original Among Us UI -->
+        <svg class="reveal-settings-gear" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/>
+        </svg>
+
+        <div class="role-reveal-header">
+          <div class="role-title">CREWMATE</div>
+          <div class="role-subtitle">There is <span class="impostor-text">1 Impostor</span> among us</div>
+        </div>
+
+        <!-- 10 Crewmates Formation Lineup -->
+        <div class="lineup-container" id="player-lineup-container">
+          <!-- Dynamically populated in client.js with main player in center & 9 NPCs with hats -->
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- SCREEN 3: THE SKELD DETECTIVE MAP NAVIGATION -->
+    <div id="screen-map" class="screen">
+      
+      <!-- Top HUD Header -->
+      <div class="map-hud">
+        <div class="hud-left">
+          <div class="hud-player-badge">
+            <canvas id="hud-my-avatar" class="hud-avatar-mini" width="35" height="42"></canvas>
+            <span id="hud-my-name" class="hud-player-name">Laptop 1</span>
+          </div>
+        </div>
+
+        <div class="hud-center">
+          <div class="hud-health-box">
+            <span class="health-label">HEALTH</span>
+            <div class="health-stars" id="health-stars-container">
+              <span class="star-icon">★</span>
+              <span class="star-icon">★</span>
+              <span class="star-icon">★</span>
+              <span class="star-icon">★</span>
+              <span class="star-icon">★</span>
+            </div>
+          </div>
+          <div class="hud-timer-box" id="hud-timer-box">
+            <span class="timer-icon">⏱️</span>
+            <span class="timer-display" id="hud-timer-display">10:00</span>
+          </div>
+        </div>
+
+        <div class="hud-right">
+          <div class="hud-progress-box">
+            <span class="act-title" id="hud-act-title">ACT 1: INTERROGATION</span>
+            <span class="interrogated-counter" id="interrogated-count">0 / 10</span>
+          </div>
+          <button id="btn-open-notebook" class="btn-notebook">
+            <span>📒 NOTEBOOK</span>
+            <span class="notebook-counter" id="notebook-badge">0</span>
+          </button>
+          <button id="btn-open-court-record" class="btn-court-record" style="display: none;">
+            <span>📁 EVIDENCE</span>
+            <span class="court-record-counter" id="court-record-badge">0 / 3</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Map Viewport & Interactive Radar Pins -->
+      <div class="skeld-map-viewport">
+        <img src="/assets/skeld-map.jpg" class="skeld-map-img" alt="The Skeld Map">
+        <div class="pins-layer" id="skeld-pins-layer">
+          <!-- Dynamically populated or rendered radar pins -->
+        </div>
+      </div>
+    </div>
+
+    <!-- SCREEN 4: ROOM INVESTIGATION & ACE ATTORNEY INTERROGATION -->
+    <div id="screen-room" class="screen">
+      
+      <!-- Room Navigation Top HUD -->
+      <div class="room-top-hud">
+        <button id="btn-back-to-map" class="btn-back-map">
+          <span>⬅</span> <span>PETA SKELD</span>
+        </button>
+
+        <div class="room-title-badge">
+          <span class="room-icon-indicator" id="room-header-icon">📍</span>
+          <span id="room-header-name" class="room-header-text">ROOM</span>
+        </div>
+
+        <div class="hud-timer-box room-timer" id="room-timer-box">
+          <span class="timer-icon">⏱️</span>
+          <span class="timer-display" id="room-timer-display">10:00</span>
+        </div>
+
+        <div class="room-hud-right">
+          <div class="room-health-display">
+            <span class="health-label">HEALTH</span>
+            <div class="health-stars" id="room-health-stars">
+              <span class="star-icon">★</span>
+              <span class="star-icon">★</span>
+              <span class="star-icon">★</span>
+              <span class="star-icon">★</span>
+              <span class="star-icon">★</span>
+            </div>
+          </div>
+          <button id="btn-room-notebook" class="btn-notebook">
+            <span>📒 NOTEBOOK</span>
+            <span class="notebook-counter" id="room-notebook-badge">0</span>
+          </button>
+          <button id="btn-room-court-record" class="btn-court-record" style="display: none;">
+            <span>📁 EVIDENCE</span>
+            <span class="court-record-counter" id="room-court-record-badge">0 / 3</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Room Interior Visual Viewport -->
+      <div class="room-viewport">
+        <img id="room-bg-image" class="room-bg-img" src="" alt="Room Interior">
+        
+        <!-- Act 2 Evidence Hotspot (Point & Click Investigation) -->
+        <div id="crime-scene-hotspot" class="crime-scene-hotspot" style="display: none;">
+          <div class="hotspot-sparkle">✨</div>
+          <div class="hotspot-beacon">
+            <div class="beacon-ripple"></div>
+            <div class="beacon-core">🔍</div>
+          </div>
+          <span class="hotspot-label" id="hotspot-label">INSPECT EVIDENCE</span>
+        </div>
+
+        <!-- Witnesses standing inside the room -->
+        <div class="room-witnesses-stage" id="room-witnesses-stage">
+          <!-- Populated dynamically: crewmate canvas + prompt -->
+        </div>
+
+        <!-- Dramatic Impact Banners (HOLD IT! / OBJECTION! / VERIFIED) -->
+        <div id="dramatic-banner" class="dramatic-banner">
+          <img id="banner-sprite-img" class="banner-sprite" src="" alt="Banner Impact" style="display: none;">
+          <div class="banner-bubble" id="banner-bubble-text">HOLD IT!</div>
+        </div>
+
+        <!-- Ace Attorney Interrogation Dialogue Box -->
+        <div id="interrogation-box" class="interrogation-box">
+          <div class="interrogation-speaker-tag" id="interrogation-speaker">GREEN</div>
+          
+          <div class="interrogation-dialogue-body" id="interrogation-dialogue-body">
+            <p id="interrogation-typewriter" class="typewriter-text"></p>
+          </div>
+
+          <!-- 5 Multiple Choice Chips -->
+          <div class="interrogation-choices" id="interrogation-choices">
+            <!-- 5 choice buttons dynamically created -->
+          </div>
+
+          <!-- Explanation Feedback Box -->
+          <div class="interrogation-feedback" id="interrogation-feedback" style="display: none;">
+            <div class="feedback-badge" id="feedback-badge">CORRECT!</div>
+            <div class="feedback-explanation" id="feedback-explanation"></div>
+            <button id="btn-next-witness" class="btn-continue-interrogation">LANJUTKAN ➡</button>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- SCREEN 4.5: WAITING FOR OTHER DETECTIVE TEAMS -->
+    <div id="screen-waiting" class="screen">
+      <div class="waiting-card">
+        <div class="waiting-badge-check">🎉 INVESTIGASI 10 / 10 SELESAI!</div>
+        <h1 class="waiting-title">KERJA BAGUS, DETEKTIF!</h1>
+        <p class="waiting-subtitle">
+          Semua 10 alibi kru kapal telah berhasil diverifikasi dan tercatat di buku catatanmu.
+        </p>
+        
+        <div class="waiting-avatar-stage">
+          <canvas id="waiting-avatar-canvas" width="120" height="150"></canvas>
+        </div>
+
+        <div class="waiting-timer-container">
+          <span class="waiting-timer-label">SISA WAKTU MENUJU SIDANG DARURAT:</span>
+          <span class="waiting-timer-digits" id="waiting-timer-digits">10:00</span>
+        </div>
+
+        <div class="waiting-progress-info">
+          <span class="radar-pulse-dot"></span>
+          <span id="waiting-teams-status">Menunggu tim detektif lain... (1 / 4 Tim Selesai)</span>
+        </div>
+
+        <div class="waiting-instruction-box">
+          <div class="instruction-title">💬 TUGAS SEMENTARA BERSAMA KELOMPOKMU:</div>
+          <p class="instruction-desc">
+            Sambil menunggu tim lain menyelesaikan penyelidikan, buka <strong>Detective Notebook</strong> dan diskusikan bersama anggota kelompokmu:
+            <br><em>"Dari 10 alibi kru kapal, manakah alibi yang paling mencurigakan?"</em>
+          </p>
+          <button id="btn-waiting-notebook" class="btn-waiting-notebook">
+            <span>📒 BUKA DETECTIVE NOTEBOOK</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCREEN 5: EMERGENCY MEETING & COURTROOM TRIAL (ACT 1 FINALE) -->
+    <div id="screen-meeting" class="screen">
+      
+      <!-- Top Emergency Header -->
+      <div class="meeting-header">
+        <div class="meeting-title-box">
+          <span class="emergency-siren-icon">🚨</span>
+          <h2 class="meeting-title">EMERGENCY MEETING : COURTROOM TRIAL</h2>
+          <span class="emergency-siren-icon">🚨</span>
+        </div>
+        <div class="meeting-subtitle">ACT 1: PRELIMINARY ACCUSATION & ALIBI REVIEW</div>
+        <div class="meeting-instructions">
+          Berdasarkan 10 alibi yang kamu kumpulkan di buku catatan, siapakah kru yang paling kamu curigai? Atau apakah bukti masih belum cukup kuat?
+        </div>
+        
+        <!-- 1 Minute Discussion Lock Countdown -->
+        <div class="meeting-timer-wrap">
+          <div class="discussion-timer-box">
+            <span class="timer-label">⏱️ WAKTU DISKUSI KELOMPOK:</span>
+            <span class="timer-digits" id="meeting-discussion-timer">01:00</span>
+          </div>
+          <span class="timer-hint">Diskusikan bersama kelompokmu sebelum mengunci suara!</span>
+        </div>
+      </div>
+
+      <!-- Suspects Grid (10 NPC Crewmates) -->
+      <div class="meeting-body">
+        <div class="suspects-grid" id="meeting-suspects-grid">
+          <!-- Dynamically populated in client.js with 10 suspects -->
+        </div>
+      </div>
+
+      <!-- Bottom Meeting Controls -->
+      <div class="meeting-footer">
+        <button id="btn-meeting-notebook" class="btn-meeting-action notebook">
+          <span>📒 BUKA NOTEBOOK ALIBI</span>
+        </button>
+        <button id="btn-skip-vote" class="btn-meeting-action skip">
+          <span>⚠️ BUKTI BELUM CUKUP (SKIP VOTE)</span>
+        </button>
+        <button id="btn-submit-vote" class="btn-meeting-action submit-lock locked" disabled>
+          <span class="submit-lock-icon">🔒</span>
+          <span id="submit-vote-text">DISKUSI DULU (01:00)</span>
+        </button>
+        <div class="vote-status-msg" id="vote-status-msg">Pilih tersangka atau Skip Vote, lalu diskusikan bersama kelompok</div>
+      </div>
+
+      <!-- Dramatic Verdict & Blackout Overlay -->
+      <div id="verdict-overlay" class="verdict-overlay">
+        <div class="verdict-box" id="verdict-box">
+          <div class="verdict-gavel-icon">🔨</div>
+          <div class="verdict-headline" id="verdict-headline">INSUFFICIENT EVIDENCE!</div>
+          <div class="verdict-subheadline">TIDAK ADA KRU YANG DIELIMINASI (VOTE SKIPPED)</div>
+          <p class="verdict-desc" id="verdict-desc">
+            Semua 10 kru kapal memiliki alibi tata bahasa (Simple Past Tense) yang sah saat pemadaman listrik pertama terjadi.<br>
+            Impostor yang asli sangat cerdik dan masih bersembunyi di antara kalian!
+          </p>
+          <div class="sabotage-warning" id="sabotage-warning" style="display: none;">
+            <div class="blinking-warning">⚠️ CRITICAL ALERT: SYSTEM SABOTAGE DETECTED! ⚠️</div>
+            <p>Impostor kembali beraksi menyabotase kapal dalam kegelapan!<br>Bersiaplah untuk <strong>ROUND 2: PHYSICAL EVIDENCE INVESTIGATION</strong>...</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Modal Konfirmasi Kunci Suara Permanen -->
+    <div id="modal-vote-confirm" class="modal-vote-confirm" style="display: none;">
+      <div class="vote-confirm-box">
+        <div class="confirm-icon">⚠️</div>
+        <div class="confirm-title">KONFIRMASI KUNCI SUARA</div>
+        <div class="confirm-subtitle">PERINGATAN: KEPUTUSAN FINAL SIDANG</div>
+        <div class="confirm-target-box">
+          <span class="confirm-target-label">PILIHAN KELOMPOKMU:</span>
+          <div class="confirm-target-display" id="confirm-target-display">
+            <canvas id="confirm-avatar-canvas" width="60" height="75" style="display: none;"></canvas>
+            <span id="confirm-suspect-name" class="confirm-target-name">RED CREWMATE</span>
+          </div>
+        </div>
+        <p class="confirm-desc">
+          ⚠️ <strong>PERINGATAN PENTING:</strong> Setelah tombol di bawah ditekan, suara kelompokmu akan <strong>DIKUNCI SECARA PERMANEN</strong> dan <strong>TIDAK DAPAT DIUBAH LAGI!</strong>
+        </p>
+        <p class="confirm-question">Apakah seluruh anggota kelompok sudah sepakat dengan pilihan ini?</p>
+        <div class="confirm-actions">
+          <button id="btn-vote-cancel" class="btn-confirm-action cancel">
+            <span>❌ BATAL / DISKUSI LAGI</span>
+          </button>
+          <button id="btn-vote-lock-final" class="btn-confirm-action confirm">
+            <span>🔒 YA, KUNCI SUARA SEKARANG!</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCREEN 5.5: WAITING SCREEN FOR VOTED TEAMS -->
+    <div id="screen-voting-waiting" class="screen">
+      <div class="waiting-card voting-waiting">
+        <div class="waiting-badge-check">🗳️ SUARA KELOMPOK TELAH DIKUNCI!</div>
+        <h1 class="waiting-title">PILIHAN KELOMPOK TERKUNCI</h1>
+        <p class="waiting-subtitle">
+          Suara kelompokmu telah berhasil dikirim ke server dan dicatat pada layar proyektor utama sidang.
+        </p>
+        
+        <div class="voted-selection-card">
+          <span class="voted-label">PILIHAN SIDANG KELOMPOKMU:</span>
+          <div class="voted-target-display" id="voted-target-display">
+            <canvas id="voted-avatar-canvas" width="70" height="90" style="display: none;"></canvas>
+            <span id="voted-target-text">RED CREWMATE</span>
+          </div>
+        </div>
+
+        <div class="waiting-avatar-stage">
+          <canvas id="voting-waiting-avatar-canvas" width="115" height="145"></canvas>
+        </div>
+
+        <div class="waiting-progress-info">
+          <span class="radar-pulse-dot"></span>
+          <span id="voting-teams-status">Menunggu kelompok lain menyelesaikan voting... (1 / 4 Tim Selesai)</span>
+        </div>
+
+        <div class="waiting-instruction-box">
+          <div class="instruction-title">💬 TUGAS SEMENTARA BERSAMA KELOMPOKMU:</div>
+          <p class="instruction-desc">
+            Sambil menunggu seluruh kelompok mengunci suara dan palu sidang diketuk di layar proyektor utama, buka kembali <strong>Detective Notebook</strong> dan diskusikan bukti apa yang sekiranya masih terlewatkan.
+          </p>
+          <button id="btn-voting-waiting-notebook" class="btn-waiting-notebook">
+            <span>📒 BUKA DETECTIVE NOTEBOOK</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCREEN 6: ACT 2 FINALE - TOP 3 SUSPECTS LOCKED -->
+    <div id="screen-top3-reveal" class="screen">
+      <div class="top3-reveal-container">
+        <div class="top3-header">
+          <div class="top3-badge">ACT 2 COMPLETED · 3 / 3 CRIME SCENES CLEARED</div>
+          <h1 class="top3-title">HASIL INVESTIGASI: TOP 3 TERSANGKA TERUNGKAP!</h1>
+          <p class="top3-subtitle">
+            Berdasarkan pengakuan Green (kain merah), analisis Purple (boot 42), dan bukti rekaman CCTV Blue, alibi 7 kru lainnya bersih!<br>
+            Hanya 3 kru ini yang memiliki keterkaitan langsung dengan sabotase. Bersiaplah untuk mengonfrontasi mereka di Sidang Akhir!
+          </p>
+        </div>
+
+        <div class="top3-cards-row" id="top3-cards-row">
+          <!-- 3 Suspect cards: RED, BLACK, GREEN dynamically rendered -->
+        </div>
+
+        <div class="top3-actions">
+          <button id="btn-proceed-act3" class="btn-proceed-act3">
+            <span>⚖️ MENUJU SIDANG AKHIR (THE FINAL SHOWDOWN) ➡</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCREEN 7: ACT 3 - FINAL COURTROOM SHOWDOWN -->
+    <div id="screen-act3-trial" class="screen">
+      <div class="act3-trial-container">
+        <!-- Top HUD for Trial -->
+        <div class="act3-hud">
+          <div class="act3-hud-left">
+            <span class="act3-trial-badge">⚖️ ACT 3 : SIDANG AKHIR THE SKELD</span>
+          </div>
+          <div class="act3-hud-center">
+            <span class="hud-stars-label">HEALTH:</span>
+            <div class="health-stars" id="act3-health-stars">
+              <span class="star-icon">★</span>
+              <span class="star-icon">★</span>
+              <span class="star-icon">★</span>
+              <span class="star-icon">★</span>
+              <span class="star-icon">★</span>
+            </div>
+          </div>
+          <div class="act3-hud-right">
+            <button id="btn-act3-court-record" class="btn-court-record">
+              <span>📁 COURT RECORD</span>
+              <span class="court-record-badge" id="act3-record-badge">3 / 3</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Accusation Stage -->
+        <div class="act3-content">
+          <!-- Step 1: Select Suspect -->
+          <div class="act3-step-section">
+            <div class="step-label">LANGKAH 1: TENTUKAN SIAPA IMPOSTOR SEBENARNYA</div>
+            <div class="act3-suspects-row" id="act3-suspects-row">
+              <!-- 3 Suspects: Red, Black, Green -->
+            </div>
+          </div>
+
+          <!-- Step 2: Select Evidence -->
+          <div class="act3-step-section">
+            <div class="step-label">LANGKAH 2: AJUKAN BUKTI FISIK DARI COURT RECORD (*TAKE THAT!*)</div>
+            <div class="act3-evidence-row" id="act3-evidence-row">
+              <!-- Evidence cards to choose: Torn Fabric, Boot Print, CCTV Log -->
+            </div>
+          </div>
+
+          <!-- Step 3: Grammar Accusation -->
+          <div class="act3-step-section">
+            <div class="step-label">LANGKAH 3: SUSUN ARGUMEN TATA BAHASA (SIMPLE PAST TENSE)</div>
+            <div class="act3-dialogue-card">
+              <div class="act3-dialogue-speaker">TUDUHAN DETEKTIF:</div>
+              <p class="act3-dialogue-prompt" id="act3-dialogue-prompt">
+                "Alibimu bohong! Di Act 1, kamu menyatakan bahwa kamu <mark class="typewriter-blank" id="act3-blank-1">_____</mark> sendirian di Cafeteria, tetapi rekaman CCTV membuktikan bahwa kamu <mark class="typewriter-blank" id="act3-blank-2">_____</mark> ke koridor Medbay tepat sebelum lampu padam!"
+              </p>
+              <div class="act3-choices-grid" id="act3-choices-grid">
+                <!-- 5 choices rendered dynamically -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Action Button -->
+          <div class="act3-submit-bar">
+            <button id="btn-submit-accusation" class="btn-submit-accusation">
+              <span>👉 PRESENT EVIDENCE & ACCUSE (TAKE THAT!)</span>
+            </button>
+            <div class="act3-feedback-banner" id="act3-feedback-banner" style="display: none;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCREEN 8: PLAYER DETECTIVE CERTIFICATE (VICTORY) -->
+    <div id="screen-player-certificate" class="screen">
+      <div class="certificate-container">
+        <div class="certificate-card">
+          <div class="cert-gold-border">
+            <div class="cert-header">
+              <div class="cert-seal">🛡️</div>
+              <div class="cert-agency">THE SKELD SPACE INVESTIGATION DIVISION</div>
+              <h1 class="cert-title">CERTIFICATE OF DETECTIVE EXCELLENCE</h1>
+              <p class="cert-subtitle">Diberikan kepada Tim Detektif atas Keberhasilan Menemukan & Mengungkap Impostor</p>
+            </div>
+
+            <div class="cert-body">
+              <div class="cert-avatar-wrap">
+                <canvas id="cert-avatar-canvas" width="130" height="160"></canvas>
+                <div class="cert-team-name" id="cert-team-name">Laptop 1</div>
+              </div>
+
+              <div class="cert-stats-grid">
+                <div class="cert-stat-box">
+                  <span class="cert-stat-label">TERTUDUH UTAMA:</span>
+                  <span class="cert-stat-val text-red">✅ RED CREWMATE (EXPOSED)</span>
+                </div>
+                <div class="cert-stat-box">
+                  <span class="cert-stat-label">STATUS KETELITIAN:</span>
+                  <span class="cert-stat-val" id="cert-flawless-badge">👑 FLAWLESS DETECTIVE</span>
+                </div>
+                <div class="cert-stat-box">
+                  <span class="cert-stat-label">AKURASI GRAMMAR:</span>
+                  <span class="cert-stat-val text-cyan" id="cert-accuracy-val">100%</span>
+                </div>
+                <div class="cert-stat-box">
+                  <span class="cert-stat-label">WAKTU PENYELESAIAN:</span>
+                  <span class="cert-stat-val text-yellow" id="cert-time-val">12:35</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="cert-footer">
+              <p class="cert-projector-notice">
+                📢 Silakan lihat <strong>Layar Proyektor Utama (Host)</strong> untuk Pengumuman Podium Juara Kelas!
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Court Record Evidence Locker Modal -->
+    <div id="modal-court-record" class="modal-court-record">
+      <div class="court-record-container">
+        <div class="court-record-header">
+          <div class="court-record-title">📁 COURT RECORD : PHYSICAL EVIDENCE (TAS BUKTI)</div>
+          <button class="btn-close-modal" id="btn-close-court-record">&times;</button>
+        </div>
+        <div class="court-record-grid" id="court-record-grid">
+          <!-- 3 Evidence slots populated in client.js -->
+        </div>
+        <div class="court-record-footer">
+          <span>Kumpulkan 3 bukti fisik di 3 TKP untuk mempersempit kecurigaan ke Top 3 Tersangka.</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Evidence Acquired Banner Popup -->
+    <div id="modal-evidence-acquired" class="modal-evidence-acquired" style="display: none;">
+      <div class="evidence-acquired-box">
+        <div class="evidence-acquired-header">EVIDENCE ACQUIRED!</div>
+        <div class="evidence-acquired-icon" id="acquired-evidence-icon">🧵</div>
+        <div class="evidence-acquired-name" id="acquired-evidence-name">TORN RED/DARK FABRIC</div>
+        <p class="evidence-acquired-desc" id="acquired-evidence-desc">
+          Sobekan kain merah/gelap yang tersangkut di sakelar panel darurat Electrical.
+        </p>
+        <button id="btn-dismiss-evidence" class="btn-dismiss-evidence">ADD TO COURT RECORD 📁</button>
+      </div>
+    </div>
+
+    <!-- Detective Notebook Modal (Shared across Map & Rooms) -->
+    <div id="modal-notebook">
+      <div class="notebook-container">
+        <div class="notebook-header">
+          <div class="notebook-title">📒 DETECTIVE NOTEBOOK (EVIDENCE & ALIBIS)</div>
+          <button class="btn-close-modal" id="btn-close-notebook">&times;</button>
+        </div>
+        <div class="notebook-list" id="notebook-entries-list">
+          <div class="notebook-entry">
+            <span class="entry-witness">ℹ️ System:</span>
+            <span class="entry-statement">Belum ada alibi yang dikumpulkan. Datangi ruangan-ruangan di peta untuk menginterogasi para kru kapal.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Game Over / Defeat Modal (When HP reaches 0) -->
+    <div id="modal-game-over" class="modal-game-over">
+      <div class="game-over-box">
+        <div class="defeat-title">DEFEAT</div>
+        <div class="defeat-subtitle">INVESTIGASI GAGAL!</div>
+        <p class="defeat-desc">
+          Kamu kehabisan Health Stars karena terlalu banyak analisis tata bahasa yang keliru. Impostor berhasil menyabotase kapal sebelum kamu menyelesaikan interogasi!
+        </p>
+        <div class="game-over-actions">
+          <button id="btn-game-over-retry" class="btn-defeat-action retry">
+            <span>🔄</span> <span>ULANGI RUANGAN INI (PULIHKAN HP)</span>
+          </button>
+          <button id="btn-game-over-map" class="btn-defeat-action map">
+            <span>🗺</span> <span>KEMBALI KE PETA SKELD</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Audio Elements -->
+  <audio id="sfx-roundstart" src="/assets/amongus/Among Us/sounds/General Sounds/Roundstart_MAIN.wav" preload="auto"></audio>
+  <audio id="sfx-select" src="/assets/amongus/Among Us/sounds/General Sounds/UI_Select.wav" preload="auto"></audio>
+  <audio id="sfx-hover" src="/assets/amongus/Among Us/sounds/General Sounds/UI_Hover.wav" preload="auto"></audio>
+  <audio id="sfx-door" src="/assets/amongus/Among Us/sounds/General Sounds/door_open.wav" preload="auto"></audio>
+  <audio id="sfx-correct" src="/assets/amongus/Among Us/sounds/General Sounds/task_Complete.wav" preload="auto"></audio>
+  <audio id="sfx-wrong" src="/assets/amongus/Among Us/sounds/General Sounds/Alarm_sabotage.wav" preload="auto"></audio>
+  <audio id="sfx-notify" src="/assets/amongus/Among Us/sounds/General Sounds/notification.wav" preload="auto"></audio>
+  <audio id="sfx-defeat" src="/assets/amongus/Among Us/sounds/General Sounds/victory_impostor.wav" preload="auto"></audio>
+  <audio id="sfx-emergency" src="/assets/amongus/Among Us/sounds/General Sounds/alarm_emergencymeeting.wav" preload="auto"></audio>
+  <audio id="sfx-vote-lock" src="/assets/amongus/Among Us/sounds/General Sounds/votescreen_lockin.wav" preload="auto"></audio>
+  <audio id="sfx-vote-click" src="/assets/amongus/Among Us/sounds/General Sounds/votescreen_avote.wav" preload="auto"></audio>
+  <audio id="sfx-sabotage" src="/assets/amongus/Among Us/sounds/General Sounds/Alarm_sabotage.wav" preload="auto"></audio>
+
+  <!-- Authentic Ace Attorney Audio -->
+  <audio id="sfx-aa-holdit" src="/assets/ace_attorney/sounds/holdit_voice.wav" preload="auto"></audio>
+  <audio id="sfx-aa-objection" src="/assets/ace_attorney/sounds/objection_voice.wav" preload="auto"></audio>
+  <audio id="sfx-aa-takethat" src="/assets/ace_attorney/sounds/takethat_voice.wav" preload="auto"></audio>
+  <audio id="sfx-aa-deskslam" src="/assets/ace_attorney/sounds/deskslam.wav" preload="auto"></audio>
+  <audio id="sfx-aa-realization" src="/assets/ace_attorney/sounds/realization.wav" preload="auto"></audio>
+  <audio id="sfx-aa-gavel" src="/assets/ace_attorney/sounds/gavel.wav" preload="auto"></audio>
+  <audio id="sfx-aa-blip" src="/assets/ace_attorney/sounds/typewriter_blip.wav" preload="auto"></audio>
+  <audio id="bgm-moderato" src="/assets/ace_attorney/music/cross_examination.mp3" preload="auto" loop></audio>
+  <audio id="bgm-cornered" src="/assets/ace_attorney/music/cornered.mp3" preload="auto" loop></audio>
+
+  <!-- Client Scripts -->
+  <script src="/js/crewmate-renderer.js"></script>
+  <script src="/js/client.js"></script>
+</body>
+</html>

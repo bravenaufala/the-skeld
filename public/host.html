@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Host Projector Dashboard - The Skeld Mystery</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <style>
+    /* Specific styles for Host Dashboard */
+    .host-container {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-evenly;
+      align-items: center;
+      padding: 1.5% 3%;
+      z-index: 10;
+      background: radial-gradient(circle at 50% 50%, rgba(10, 15, 30, 0.75), rgba(5, 7, 14, 0.92));
+    }
+
+    .host-header {
+      text-align: center;
+      width: 100%;
+    }
+
+    .host-header .game-title {
+      font-size: 2.4rem;
+      margin-bottom: 0;
+    }
+
+    .host-header .game-subtitle {
+      font-size: 0.95rem;
+      letter-spacing: 2px;
+    }
+
+    .ip-box {
+      margin-top: 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(0, 210, 255, 0.12);
+      border: 1.5px solid var(--accent-cyan);
+      padding: 6px 20px;
+      border-radius: 50px;
+      font-size: 1rem;
+      font-weight: 800;
+      color: #fff;
+      box-shadow: 0 0 15px rgba(0, 210, 255, 0.25);
+    }
+
+    .ip-highlight {
+      color: var(--accent-yellow);
+      font-family: 'Fredoka One', cursive;
+      letter-spacing: 1px;
+    }
+
+    .host-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      width: 100%;
+      max-width: 1050px;
+      margin: 5px 0;
+    }
+
+    .host-slot-card {
+      background: rgba(18, 22, 36, 0.9);
+      border: 2.5px solid rgba(255, 255, 255, 0.15);
+      border-radius: 20px;
+      padding: 15px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 230px;
+      transition: all 0.3s ease;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.6);
+    }
+
+    .host-slot-card.connected {
+      border-color: #00d2ff;
+      box-shadow: 0 0 20px rgba(0, 210, 255, 0.3);
+    }
+
+    .host-slot-card.ready {
+      border-color: #00ff88;
+      box-shadow: 0 0 25px rgba(0, 255, 136, 0.45);
+      background: rgba(0, 255, 136, 0.1);
+    }
+
+    .slot-badge {
+      font-size: 0.78rem;
+      font-weight: 900;
+      padding: 4px 12px;
+      border-radius: 15px;
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--text-secondary);
+    }
+
+    .host-slot-card.ready .slot-badge {
+      background: #00c853;
+      color: #fff;
+    }
+
+    .host-controls {
+      display: flex;
+      gap: 15px;
+      align-items: center;
+    }
+
+    .btn-launch {
+      font-family: 'Fredoka One', cursive;
+      font-size: 1.35rem;
+      letter-spacing: 1.5px;
+      padding: 12px 45px;
+      border-radius: 50px;
+      border: none;
+      cursor: pointer;
+      background: linear-gradient(135deg, #00d2ff, #0072ff);
+      color: #fff;
+      box-shadow: 0 8px 25px rgba(0, 210, 255, 0.5);
+      transition: all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .btn-launch:hover:not(:disabled) {
+      transform: translateY(-3px) scale(1.05);
+      box-shadow: 0 12px 35px rgba(0, 210, 255, 0.7);
+    }
+
+    .btn-launch:disabled {
+      background: #37474f;
+      color: #78909c;
+      box-shadow: none;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-reset {
+      font-family: 'Fredoka One', cursive;
+      font-size: 0.95rem;
+      letter-spacing: 1px;
+      padding: 10px 22px;
+      border-radius: 50px;
+      border: 1.5px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.05);
+      color: #fff;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-reset:hover {
+      background: rgba(244, 67, 54, 0.2);
+      border-color: #f44336;
+      color: #ff5252;
+    }
+  </style>
+  <script src="/socket.io/socket.io.js"></script>
+</head>
+<body>
+
+  <div id="game-container">
+    <div id="black-curtain"></div>
+    <div class="bg-stars"></div>
+    <img src="/assets/amongus/cut sprites/spaceship/sprite-1-1.png" class="bg-layer" alt="Spaceship" onerror="this.style.opacity='0.2'">
+
+    <div class="host-container">
+      
+      <!-- Top Title & Connection IP Banner -->
+      <div class="host-header">
+        <h1 class="game-title">MISSION CONTROL</h1>
+        <p class="game-subtitle">Classroom Projector View</p>
+        <div class="ip-box">
+          <span>Siswa akses melalui browser laptop:</span>
+          <span class="ip-highlight" id="server-url-display">http://localhost:3000</span>
+        </div>
+      </div>
+
+      <!-- 4 Laptops Status Grid -->
+      <div class="host-grid">
+        
+        <!-- Slot 1 (Red) -->
+        <div class="host-slot-card" id="host-slot-red">
+          <span class="slot-badge" id="host-badge-red">WAITING</span>
+          <div class="sprite-wrapper">
+            <canvas class="crewmate-canvas" data-color="red" width="130" height="160"></canvas>
+          </div>
+          <div class="color-label label-red">RED CREWMATE</div>
+          <div class="laptop-owner-text" id="host-owner-red">Not Connected</div>
+        </div>
+
+        <!-- Slot 2 (Blue) -->
+        <div class="host-slot-card" id="host-slot-blue">
+          <span class="slot-badge" id="host-badge-blue">WAITING</span>
+          <div class="sprite-wrapper">
+            <canvas class="crewmate-canvas" data-color="blue" width="130" height="160"></canvas>
+          </div>
+          <div class="color-label label-blue">BLUE CREWMATE</div>
+          <div class="laptop-owner-text" id="host-owner-blue">Not Connected</div>
+        </div>
+
+        <!-- Slot 3 (Green) -->
+        <div class="host-slot-card" id="host-slot-green">
+          <span class="slot-badge" id="host-badge-green">WAITING</span>
+          <div class="sprite-wrapper">
+            <canvas class="crewmate-canvas" data-color="green" width="130" height="160"></canvas>
+          </div>
+          <div class="color-label label-green">GREEN CREWMATE</div>
+          <div class="laptop-owner-text" id="host-owner-green">Not Connected</div>
+        </div>
+
+        <!-- Slot 4 (Yellow) -->
+        <div class="host-slot-card" id="host-slot-yellow">
+          <span class="slot-badge" id="host-badge-yellow">WAITING</span>
+          <div class="sprite-wrapper">
+            <canvas class="crewmate-canvas" data-color="yellow" width="130" height="160"></canvas>
+          </div>
+          <div class="color-label label-yellow">YELLOW CREWMATE</div>
+          <div class="laptop-owner-text" id="host-owner-yellow">Not Connected</div>
+        </div>
+
+      </div>
+
+      <!-- Controls: Launch Mission Button -->
+      <div class="host-controls">
+        <button id="btn-launch-game" class="btn-launch" disabled>🚀 LAUNCH MISSION</button>
+        <button id="btn-reset-lobby" class="btn-reset">RESET LOBBY</button>
+      </div>
+
+    </div>
+    <!-- SCREEN 2: HOST INTRO & ROLE REVEAL -->
+    <div id="screen-intro" class="screen">
+      <div id="phase-shhh">
+        <div class="shhh-stage">
+          <img src="/assets/amongus/cut sprites/shhh/sprite-2-1.png" class="shhh-sunburst" alt="Sunburst">
+          <img src="/assets/amongus/cut sprites/shhh/sprite-1-1.png" class="shhh-body" alt="Shhh Crewmate">
+          <img src="/assets/amongus/cut sprites/shhh/sprite-1-2.png" class="shhh-hand" alt="Shhh Finger">
+        </div>
+        <div class="shhh-text">SHHHHH!</div>
+      </div>
+
+      <div id="phase-reveal">
+        <div class="role-reveal-header">
+          <div class="role-title">CREWMATES ASSEMBLED</div>
+          <div class="role-subtitle">There is <span class="impostor-text">1 Impostor</span> among us</div>
+        </div>
+
+        <div class="lineup-container" id="host-lineup-container"></div>
+      </div>
+    </div>
+
+    <!-- SCREEN 3: HOST LIVE INVESTIGATION MONITOR -->
+    <div id="screen-host-monitor" class="screen">
+      <div class="host-monitor-container">
+        
+        <div class="monitor-header">
+          <div class="monitor-title-box">
+            <h1 class="monitor-title">THE SKELD : MISSION CONTROL MONITOR</h1>
+            <span class="monitor-badge-live">● LIVE INVESTIGATION</span>
+          </div>
+          <p class="monitor-subtitle">ACT 1: 4 DETECTIVE TEAMS INTERROGATING 10 NPC WITNESSES</p>
+          <div class="host-timer-box">
+            <span class="host-timer-label">⏱️ SISA WAKTU INVESTIGASI:</span>
+            <span class="host-timer-digits" id="host-timer-digits">10:00</span>
+          </div>
+        </div>
+
+        <!-- 4 Teams Live Progress Cards -->
+        <div class="teams-progress-grid" id="teams-progress-grid">
+          <!-- Dynamically populated in host.js for the 4 laptops -->
+        </div>
+
+        <!-- Host Emergency Controls -->
+        <div class="monitor-footer-controls">
+          <button id="btn-host-call-meeting" class="btn-emergency-action">
+            <span class="emergency-icon-spin">🚨</span>
+            <span>CALL EMERGENCY MEETING (SELESAIKAN INVESTIGASI)</span>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- SCREEN 4: HOST EMERGENCY MEETING & COURTROOM PROJECTOR -->
+    <div id="screen-host-meeting" class="screen">
+      <div class="host-meeting-container">
+        
+        <div class="meeting-header">
+          <div class="meeting-title-box">
+            <span class="emergency-siren-icon">🚨</span>
+            <h1 class="meeting-title">COURTROOM TRIAL : EMERGENCY MEETING</h1>
+            <span class="emergency-siren-icon">🚨</span>
+          </div>
+          <p class="meeting-subtitle">ACT 1: PRELIMINARY ACCUSATION & WITNESS ALIBI SCRUTINY</p>
+          <div class="meeting-live-status" id="host-meeting-live-status">
+            Menunggu voting dari 4 Tim Detektif (0 / 4 Tim sudah memilih)...
+          </div>
+        </div>
+
+        <!-- Suspects and Votes Matrix -->
+        <div class="host-suspects-wrapper">
+          <div class="host-suspects-grid" id="host-suspects-grid">
+            <!-- 10 Suspect cards with live vote pins -->
+          </div>
+
+          <!-- Skip / Insufficient Evidence Zone -->
+          <div class="host-skip-zone" id="host-skip-zone">
+            <div class="skip-zone-header">
+              <span>⚠️ BUKTI BELUM CUKUP (SKIP VOTE)</span>
+            </div>
+            <div class="skip-votes-container" id="host-skip-votes-container">
+              <span class="no-votes-placeholder">Belum ada tim yang memilih Skip</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Host Verdict Trigger Bar -->
+        <div class="host-meeting-footer">
+          <button id="btn-host-verdict" class="btn-host-verdict">
+            <span>🔨</span>
+            <span>KETUK PALU HAKIM (COMMENCE VERDICT)</span>
+          </button>
+        </div>
+
+      </div>
+
+      <!-- Dramatic Verdict & Blackout Overlay -->
+      <div id="host-verdict-overlay" class="verdict-overlay">
+        <!-- Dramatic Ace Attorney Sprite Banner -->
+        <div id="host-aa-banner" class="banner-sprite" style="display: none;">
+          <img id="host-aa-banner-img" src="/assets/ace_attorney/sprites/objection.png" alt="Objection">
+        </div>
+
+        <div class="verdict-box" id="host-verdict-box">
+          <div class="verdict-gavel-icon">🔨</div>
+          <div class="verdict-headline" id="host-verdict-headline">INSUFFICIENT EVIDENCE!</div>
+          <div class="verdict-subheadline">TIDAK ADA KRU YANG DIELIMINASI (VOTE SKIPPED)</div>
+          <p class="verdict-desc" id="host-verdict-desc">
+            Semua 10 kru kapal memiliki alibi tata bahasa (Simple Past Tense) yang sah saat pemadaman listrik pertama terjadi.<br>
+            Impostor yang asli sangat cerdik dan masih bersembunyi di antara kalian!
+          </p>
+          <div class="sabotage-warning" id="host-sabotage-warning" style="display: none;">
+            <div class="blinking-warning">⚠️ CRITICAL ALERT: SYSTEM SABOTAGE DETECTED! ⚠️</div>
+            <p>Impostor kembali beraksi menyabotase kapal dalam kegelapan!<br>Bersiaplah untuk <strong>ROUND 2: PHYSICAL EVIDENCE INVESTIGATION</strong>...</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- SCREEN 5: HOST TOP 3 REVEAL PROJECTOR SCREEN -->
+    <div id="screen-host-top3" class="screen">
+      <div class="host-top3-container">
+        <div class="top3-header">
+          <h1 class="top3-title">⚠️ TOP 3 SUSPECTS IDENTIFIED ⚠️</h1>
+          <p class="top3-subtitle">Pengakuan Green, analisis boot Purple, dan rekaman CCTV Blue membuktikan 7 kru lainnya bersih! Hanya 3 kru ini yang terkait dengan sabotase:</p>
+        </div>
+
+        <div class="top3-cards-row" id="host-top3-cards-row">
+          <!-- Populated dynamically via host.js -->
+        </div>
+
+        <div class="host-top3-controls">
+          <button id="btn-host-start-act3" class="btn-launch">
+            ⚖️ MULAI SIDANG AKHIR (ACT 3 FINAL TRIAL)
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCREEN 6: HOST ACT 3 FINAL COURTROOM SHOWDOWN -->
+    <div id="screen-host-act3-trial" class="screen">
+      <div class="host-act3-container">
+        <div class="act3-header">
+          <div class="act3-badge">⚖️ FINAL COURTROOM TRIAL · ACT 3</div>
+          <h1 class="act3-title">THE ACCUSATION OF THE IMPOSTOR</h1>
+          <p class="act3-subtitle" id="host-trial-live-status">
+            4 Tim Detektif sedang memilih tersangka, menyajikan barang bukti (*TAKE THAT!*), dan menyusun argumen Past Tense...
+          </p>
+        </div>
+
+        <!-- Suspects Witness Stand on Projector -->
+        <div class="act3-suspects-stand" id="host-act3-stand">
+          <!-- Populated in host.js with Red, Black, Green -->
+        </div>
+
+        <!-- Breakdown & Confession Modal -->
+        <div id="host-breakdown-overlay" class="verdict-overlay" style="display: none;">
+          <div id="host-act3-banner" class="banner-sprite" style="display: none;">
+            <img src="/assets/ace_attorney/sprites/takethat.png" alt="Take That">
+          </div>
+
+          <div class="verdict-box breakdown-box">
+            <div class="culprit-badge">🚨 IMPOSTOR TERUNGKAP! 🚨</div>
+            <div class="culprit-avatar-wrap">
+              <canvas id="host-breakdown-canvas" width="120" height="150"></canvas>
+            </div>
+            <div class="verdict-headline" style="color: #ff1744;">RED CREWMATE CONFESSED!</div>
+            <p class="verdict-desc" id="host-breakdown-confession">
+              "GAAAAAAAH! Tidak mungkin! Bagaimana kalian bisa menemukan rekaman CCTV di koridor Medbay?!<br>
+              Baiklah, aku mengaku! Aku memang Impostor yang menyabotase kabel Electrical dan mematikan lampu!"
+            </p>
+            <div class="culprit-expulsion">
+              🔨 <strong>VERDICT: GUILTY!</strong> RED IS EXPELLED FROM THE SKELD.
+            </div>
+          </div>
+        </div>
+
+        <div class="host-act3-footer">
+          <button id="btn-host-show-leaderboard" class="btn-launch" style="display: none;">
+            🏆 TAMPILKAN PODIUM JUARA (SOLUTION 3 LEADERBOARD)
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCREEN 7: HOST FINAL LEADERBOARD PODIUM (SOLUTION 3) -->
+    <div id="screen-host-leaderboard" class="screen">
+      <div class="host-leaderboard-container">
+        <div class="leaderboard-header">
+          <div class="leaderboard-trophy-icon">🏆</div>
+          <h1 class="leaderboard-title">THE SKELD DETECTIVE PODIUM</h1>
+          <p class="leaderboard-subtitle">Peringkat Kelompok Berdasarkan Ketelitian Alibi & Integritas Investigasi</p>
+        </div>
+
+        <!-- Podium Cards (1st, 2nd, 3rd, 4th) -->
+        <div class="podium-grid" id="host-podium-grid">
+          <!-- Dynamically populated in host.js -->
+        </div>
+
+        <!-- Transparent Metrics Table -->
+        <div class="leaderboard-table-container">
+          <table class="leaderboard-table" id="host-leaderboard-table">
+            <thead>
+              <tr>
+                <th>Peringkat</th>
+                <th>Kelompok</th>
+                <th>Tersangka (Red)</th>
+                <th>Status Ketelitian</th>
+                <th>Akurasi Grammar</th>
+                <th>Waktu</th>
+              </tr>
+            </thead>
+            <tbody id="host-leaderboard-tbody">
+              <!-- Populated dynamically -->
+            </tbody>
+          </table>
+        </div>
+
+        <div class="leaderboard-footer">
+          <button id="btn-host-final-reset" class="btn-reset">
+            🔄 RESET LOBBY (KELAS BARU)
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <audio id="sfx-select" src="/assets/amongus/Among Us/sounds/General Sounds/UI_Select.wav" preload="auto"></audio>
+  <audio id="sfx-roundstart" src="/assets/amongus/Among Us/sounds/General Sounds/Roundstart_MAIN.wav" preload="auto"></audio>
+  <audio id="sfx-emergency" src="/assets/amongus/Among Us/sounds/General Sounds/alarm_emergencymeeting.wav" preload="auto"></audio>
+  <audio id="sfx-vote-lock" src="/assets/amongus/Among Us/sounds/General Sounds/votescreen_lockin.wav" preload="auto"></audio>
+  <audio id="sfx-sabotage" src="/assets/amongus/Among Us/sounds/General Sounds/Alarm_sabotage.wav" preload="auto"></audio>
+  <audio id="sfx-aa-gavel" src="/assets/ace_attorney/sounds/gavel.wav" preload="auto"></audio>
+  <audio id="sfx-aa-objection" src="/assets/ace_attorney/sounds/objection_voice.wav" preload="auto"></audio>
+  <audio id="sfx-aa-takethat" src="/assets/ace_attorney/sounds/takethat_voice.wav" preload="auto"></audio>
+  <audio id="sfx-aa-deskslam" src="/assets/ace_attorney/sounds/deskslam.wav" preload="auto"></audio>
+  <audio id="sfx-aa-realization" src="/assets/ace_attorney/sounds/realization.wav" preload="auto"></audio>
+  <audio id="sfx-aa-guilty" src="/assets/ace_attorney/sounds/guilty.wav" preload="auto"></audio>
+  <audio id="bgm-moderato" src="/assets/ace_attorney/music/cross_examination.mp3" preload="auto" loop></audio>
+  <audio id="bgm-cornered" src="/assets/ace_attorney/music/cornered.mp3" preload="auto" loop></audio>
+
+  <script src="/js/crewmate-renderer.js"></script>
+  <script src="/js/host.js"></script>
+</body>
+</html>

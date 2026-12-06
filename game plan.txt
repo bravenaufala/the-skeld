@@ -1,0 +1,19 @@
+this game is meant to be played for grade 5 to grade 10 kids. 
+
+
+
+this game will use npx server as there'll be 4 laptops given to groups of them.
+
+at the very beginning, they will choose an anomaly to pick for. leave this blank, but give it 4 options. 
+if anomaly A has been chosen by laptop 1, other laptops can't chose anomaly A
+
+
+the flow of the game:
+1. after they select the character, they'll be waiting on spaceship to wait for other laptops to be ready.
+2. once 4 laptops are ready, the host will start the game
+3. then, it shows an interactive "shhhh" interface, with their role locked a "Crewmate"
+3. Unlike the original among us, kids should talk to every one of the person of what they're doing, then, they fill the missing past tense ("was"/"were, etc) to continue in Ace Attorney style. 
+4. after talking to everyone, they'll (with npc, not with other laptops) will have a discussion of the suspect, though this one particular event wont eject anyone.
+5. the round goes back to normal, until there's 1 or 2 crewmates have been killed, then, they can initiate voting, this one wont eject anyone aswell.
+6. the round goes back to normal, until there are like 5 crewmates left, they can finally initiate emergency meeting and eject someone! 
+

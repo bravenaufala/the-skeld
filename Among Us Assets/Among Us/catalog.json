@@ -1,0 +1,1312 @@
+{
+  "game": "Among Us",
+  "console": "PC / Computer",
+  "url": "https://www.spriters-resource.com/pc_computer/amongus/",
+  "updated": "2026-11-19T12:39:06+00:00",
+  "last_run": {
+    "ok": 78,
+    "skipped": 0,
+    "failed": 0,
+    "total": 78,
+    "seconds": 182.1,
+    "dest": "C:\\Users\\user\\Downloads\\Spriters Resource\\PC - Computer\\Among Us",
+    "cancelled": false
+  },
+  "sections": [
+    {
+      "name": "Playable Characters",
+      "items": [
+        {
+          "id": "171561",
+          "title": "Player (Base, Horse Mode)",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/171561/"
+        },
+        {
+          "id": "157129",
+          "title": "Player (Base, New Version)",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/157129/"
+        },
+        {
+          "id": "139386",
+          "title": "Player (Base, Old Version)",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/139386/"
+        },
+        {
+          "id": "194021",
+          "title": "Seeker",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/194021/"
+        }
+      ]
+    },
+    {
+      "name": "Playable Characters (Costumes)",
+      "items": [
+        {
+          "id": "208839",
+          "title": "Gawr Gura",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/208839/"
+        },
+        {
+          "id": "142188",
+          "title": "Player (Archaeologist)",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/142188/"
+        },
+        {
+          "id": "143493",
+          "title": "Player (Astronaut)",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/143493/"
+        },
+        {
+          "id": "143492",
+          "title": "Player (Black Suit)",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/143492/"
+        },
+        {
+          "id": "143497",
+          "title": "Player (Captain)",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/143497/"
+        },
+        {
+          "id": "153365",
+          "title": "Player (CCC Worker)",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/153365/"
+        },
+        {
+          "id": "143534",
+          "title": "Player (Doctor)",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/143534/"
+        },
+        {
+          "id": "143535",
+          "title": "Player (Mechanic)",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/143535/"
+        },
+        {
+          "id": "143488",
+          "title": "Player (Military)",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/143488/"
+        },
+        {
+          "id": "143532",
+          "title": "Player (Miner Gear)",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/143532/"
+        },
+        {
+          "id": "143411",
+          "title": "Player (MIRA Hazmat)",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/143411/"
+        },
+        {
+          "id": "143485",
+          "title": "Player (MIRA Landing)",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/143485/"
+        },
+        {
+          "id": "143533",
+          "title": "Player (MIRA Security Guard)",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/143533/"
+        },
+        {
+          "id": "141120",
+          "title": "Player (Police)",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/141120/"
+        },
+        {
+          "id": "151633",
+          "title": "Player (Right Hand Man)",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/151633/"
+        },
+        {
+          "id": "143569",
+          "title": "Player (Wall Guard Suit)",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/143569/"
+        },
+        {
+          "id": "143570",
+          "title": "Player (White Suit)",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/143570/"
+        },
+        {
+          "id": "143412",
+          "title": "Player (Winter Gear)",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/143412/"
+        }
+      ]
+    },
+    {
+      "name": "Playable Characters (Visors)",
+      "items": [
+        {
+          "id": "199767",
+          "title": "Hololive Visors",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/199767/"
+        }
+      ]
+    },
+    {
+      "name": "Death Animations",
+      "items": [
+        {
+          "id": "155786",
+          "title": "Alien (New Version)",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/155786/"
+        },
+        {
+          "id": "139385",
+          "title": "Alien (Old Version)",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/139385/"
+        },
+        {
+          "id": "155802",
+          "title": "Gun (New Version)",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/155802/"
+        },
+        {
+          "id": "139384",
+          "title": "Gun (Old Version)",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/139384/"
+        },
+        {
+          "id": "197696",
+          "title": "Knife Stab (New Version)",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/197696/"
+        },
+        {
+          "id": "139489",
+          "title": "Knife Stab (Old Version)",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/139489/"
+        },
+        {
+          "id": "155772",
+          "title": "Neck Snap (New Version)",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/155772/"
+        },
+        {
+          "id": "143426",
+          "title": "Neck Snap (Old Version)",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/143426/"
+        },
+        {
+          "id": "151539",
+          "title": "Right Hand Man Blast",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/151539/"
+        }
+      ]
+    },
+    {
+      "name": "Pets",
+      "items": [
+        {
+          "id": "142187",
+          "title": "Bedcrab",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/142187/"
+        },
+        {
+          "id": "143408",
+          "title": "Brain Slug",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/143408/"
+        },
+        {
+          "id": "172454",
+          "title": "Bushfriend",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/172454/"
+        },
+        {
+          "id": "172450",
+          "title": "Charles Chopper",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/172450/"
+        },
+        {
+          "id": "172457",
+          "title": "Clank",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/172457/"
+        },
+        {
+          "id": "172452",
+          "title": "Deitied Guy",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/172452/"
+        },
+        {
+          "id": "140877",
+          "title": "Dog",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/140877/"
+        },
+        {
+          "id": "139873",
+          "title": "Ellie Rose",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/139873/"
+        },
+        {
+          "id": "144406",
+          "title": "Glitch Pet",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/144406/"
+        },
+        {
+          "id": "172455",
+          "title": "Guilty Spark",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/172455/"
+        },
+        {
+          "id": "199816",
+          "title": "Gummy Crewmate",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/199816/"
+        },
+        {
+          "id": "143409",
+          "title": "Hamster",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/143409/"
+        },
+        {
+          "id": "172434",
+          "title": "Heimerdinger's Poro",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/172434/"
+        },
+        {
+          "id": "139870",
+          "title": "Henry Stickmin",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/139870/"
+        },
+        {
+          "id": "172453",
+          "title": "Magmate",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/172453/"
+        },
+        {
+          "id": "140553",
+          "title": "Mini Crewmate",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/140553/"
+        },
+        {
+          "id": "208387",
+          "title": "Pusheen",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/208387/"
+        },
+        {
+          "id": "457346",
+          "title": "Pusheen Pet",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/457346/"
+        },
+        {
+          "id": "143407",
+          "title": "Robot",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/143407/"
+        },
+        {
+          "id": "172456",
+          "title": "Snowball",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/172456/"
+        },
+        {
+          "id": "143489",
+          "title": "Squig",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/143489/"
+        },
+        {
+          "id": "172451",
+          "title": "Toppat Chopper",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/172451/"
+        },
+        {
+          "id": "143491",
+          "title": "UFO",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/143491/"
+        }
+      ]
+    },
+    {
+      "name": "Backgrounds (The Skeld)",
+      "items": [
+        {
+          "id": "144652",
+          "title": "The Skeld: Admin",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/144652/"
+        },
+        {
+          "id": "141948",
+          "title": "The Skeld: Cafeteria",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/141948/"
+        },
+        {
+          "id": "143518",
+          "title": "The Skeld: Cafeteria, Upper Engine, Medbay Hallway",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/143518/"
+        },
+        {
+          "id": "143432",
+          "title": "The Skeld: Communications",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/143432/"
+        },
+        {
+          "id": "143399",
+          "title": "The Skeld: Electrical",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/143399/"
+        },
+        {
+          "id": "144651",
+          "title": "The Skeld: Engines",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/144651/"
+        },
+        {
+          "id": "144367",
+          "title": "The Skeld: Medbay",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/144367/"
+        },
+        {
+          "id": "143536",
+          "title": "The Skeld: Navigation",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/143536/"
+        },
+        {
+          "id": "145433",
+          "title": "The Skeld: O2",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/145433/"
+        },
+        {
+          "id": "144366",
+          "title": "The Skeld: O2, Navigation and Shields Hallway",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/144366/"
+        },
+        {
+          "id": "147552",
+          "title": "The Skeld: Reactor",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/147552/"
+        },
+        {
+          "id": "144033",
+          "title": "The Skeld: Reactor, Security, Engines Hallway Cross",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/144033/"
+        },
+        {
+          "id": "143517",
+          "title": "The Skeld: Security",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/143517/"
+        },
+        {
+          "id": "145664",
+          "title": "The Skeld: Shields",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/145664/"
+        },
+        {
+          "id": "143431",
+          "title": "The Skeld: Storage",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/143431/"
+        },
+        {
+          "id": "143519",
+          "title": "The Skeld: Storage, Shield, Communications Hallway",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/143519/"
+        },
+        {
+          "id": "145106",
+          "title": "The Skeld: Weapons",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/145106/"
+        }
+      ]
+    },
+    {
+      "name": "Backgrounds (Polus)",
+      "items": [
+        {
+          "id": "143429",
+          "title": "Polus: Admin, Office, and Decontamination Area",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/143429/"
+        },
+        {
+          "id": "144586",
+          "title": "Polus: Communications",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/144586/"
+        },
+        {
+          "id": "261427",
+          "title": "Polus: Dropship",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/261427/"
+        },
+        {
+          "id": "145107",
+          "title": "Polus: Laboratory",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/145107/"
+        },
+        {
+          "id": "145042",
+          "title": "Polus: O2 and Boiler Room",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/145042/"
+        },
+        {
+          "id": "144028",
+          "title": "Polus: Specimen Room",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/144028/"
+        }
+      ]
+    },
+    {
+      "name": "Backgrounds (Mira HQ)",
+      "items": [
+        {
+          "id": "143406",
+          "title": "Mira HQ: Cafeteria, Balcony, and Storage Area",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/143406/"
+        },
+        {
+          "id": "143430",
+          "title": "Mira HQ: Decontamination, Reactor, Laboratory Area",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/143430/"
+        },
+        {
+          "id": "143427",
+          "title": "Mira HQ: Hallway Area",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/143427/"
+        },
+        {
+          "id": "143404",
+          "title": "Mira HQ: Launchpad",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/143404/"
+        },
+        {
+          "id": "143428",
+          "title": "Mira HQ: Medbay, Communications, and Locker Room",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/143428/"
+        }
+      ]
+    },
+    {
+      "name": "Backgrounds (Airship)",
+      "items": [
+        {
+          "id": "186589",
+          "title": "Airship: Clouds",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/186589/"
+        },
+        {
+          "id": "151636",
+          "title": "Airship: Gap Room",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/151636/"
+        },
+        {
+          "id": "151552",
+          "title": "Airship: Kitchen",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/151552/"
+        },
+        {
+          "id": "151551",
+          "title": "Airship: Lounge",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/151551/"
+        },
+        {
+          "id": "151635",
+          "title": "Airship: Meeting Room",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/151635/"
+        },
+        {
+          "id": "156326",
+          "title": "Airship: Showers",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/156326/"
+        },
+        {
+          "id": "151553",
+          "title": "Airship: Vault",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/151553/"
+        }
+      ]
+    },
+    {
+      "name": "Backgrounds (The Fungle)",
+      "items": [
+        {
+          "id": "533618",
+          "title": "The Fungle: Cafeteria",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/533618/"
+        },
+        {
+          "id": "533667",
+          "title": "The Fungle: Greenhouse",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/533667/"
+        },
+        {
+          "id": "533664",
+          "title": "The Fungle: Laboratory",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/533664/"
+        },
+        {
+          "id": "533675",
+          "title": "The Fungle: Lookout",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/533675/"
+        },
+        {
+          "id": "533669",
+          "title": "The Fungle: Mining Pit",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/533669/"
+        }
+      ]
+    },
+    {
+      "name": "Backgrounds (Miscellaneous)",
+      "items": [
+        {
+          "id": "143377",
+          "title": "Dropship Lobby",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/143377/"
+        }
+      ]
+    },
+    {
+      "name": "Background Assets",
+      "items": [
+        {
+          "id": "143574",
+          "title": "DVD Screen",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/143574/"
+        },
+        {
+          "id": "144585",
+          "title": "Halloween Elements",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/144585/"
+        },
+        {
+          "id": "146456",
+          "title": "Hull Assets",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/146456/"
+        },
+        {
+          "id": "144588",
+          "title": "Medbay Scan",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/144588/"
+        },
+        {
+          "id": "143405",
+          "title": "Vent",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/143405/"
+        }
+      ]
+    },
+    {
+      "name": "Events",
+      "items": [
+        {
+          "id": "139892",
+          "title": "Discuss",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/139892/"
+        },
+        {
+          "id": "472639",
+          "title": "Emergency Meeting/Body Reported",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/472639/"
+        },
+        {
+          "id": "570753",
+          "title": "SHHHHHHH!",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/570753/"
+        },
+        {
+          "id": "139891",
+          "title": "SHHHHHHH! (Old Version)",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/139891/"
+        },
+        {
+          "id": "144587",
+          "title": "Voting Screen and Chat",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/144587/"
+        }
+      ]
+    },
+    {
+      "name": "Roles",
+      "items": [
+        {
+          "id": "472458",
+          "title": "Guardian Angel",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/472458/"
+        },
+        {
+          "id": "261446",
+          "title": "Noisemaker",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/261446/"
+        },
+        {
+          "id": "472209",
+          "title": "Phantom",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/472209/"
+        },
+        {
+          "id": "195448",
+          "title": "Shapeshifter",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/195448/"
+        }
+      ]
+    },
+    {
+      "name": "Tasks (Airship)",
+      "items": [
+        {
+          "id": "154559",
+          "title": "BurgerTask",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/154559/"
+        },
+        {
+          "id": "156327",
+          "title": "Shower Task",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/156327/"
+        },
+        {
+          "id": "154595",
+          "title": "Towel Task",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/154595/"
+        }
+      ]
+    },
+    {
+      "name": "Console-Exclusive Content",
+      "items": [
+        {
+          "id": "570754",
+          "title": "PlayStation Save Icons",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/570754/"
+        },
+        {
+          "id": "570878",
+          "title": "PS4 Buttons",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/570878/"
+        },
+        {
+          "id": "570886",
+          "title": "PS5 Buttons",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/570886/"
+        },
+        {
+          "id": "214071",
+          "title": "Switch Buttons",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/214071/"
+        },
+        {
+          "id": "570889",
+          "title": "Xbox Buttons",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/570889/"
+        }
+      ]
+    },
+    {
+      "name": "Miscellaneous",
+      "items": [
+        {
+          "id": "186141",
+          "title": "Account Icon",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/186141/"
+        },
+        {
+          "id": "596545",
+          "title": "Achievements",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/596545/"
+        },
+        {
+          "id": "151637",
+          "title": "Airship Location Selection",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/151637/"
+        },
+        {
+          "id": "570731",
+          "title": "Application Icon",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/570731/"
+        },
+        {
+          "id": "139908",
+          "title": "Application Icon (Old Version)",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/139908/"
+        },
+        {
+          "id": "194022",
+          "title": "Arrow",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/194022/"
+        },
+        {
+          "id": "139872",
+          "title": "Buttons & Menu Elements",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/139872/"
+        },
+        {
+          "id": "199724",
+          "title": "Cosmicube Icons",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/199724/"
+        },
+        {
+          "id": "472571",
+          "title": "Currencies",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/472571/"
+        },
+        {
+          "id": "144636",
+          "title": "Emergency Meeting Button",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/144636/"
+        },
+        {
+          "id": "147019",
+          "title": "Facebook and Discord Logos",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/147019/"
+        },
+        {
+          "id": "208840",
+          "title": "Font",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/208840/"
+        },
+        {
+          "id": "146483",
+          "title": "How To Play",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/146483/"
+        },
+        {
+          "id": "145108",
+          "title": "Innersloth Logo",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/145108/"
+        },
+        {
+          "id": "140144",
+          "title": "Map Banners",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/140144/"
+        },
+        {
+          "id": "139904",
+          "title": "Maps",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/139904/"
+        },
+        {
+          "id": "144755",
+          "title": "Mira HQ Doorlog",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/144755/"
+        },
+        {
+          "id": "199817",
+          "title": "Mobile Joystick",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/199817/"
+        },
+        {
+          "id": "172631",
+          "title": "Nameplates",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/172631/"
+        },
+        {
+          "id": "214072",
+          "title": "PlayEveryWare Logo",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/214072/"
+        },
+        {
+          "id": "457339",
+          "title": "Star Assets",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/457339/"
+        },
+        {
+          "id": "457338",
+          "title": "Store Assets",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/457338/"
+        },
+        {
+          "id": "141567",
+          "title": "Tasks",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/141567/"
+        },
+        {
+          "id": "269576",
+          "title": "Title Screen Crewmates",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/269576/"
+        },
+        {
+          "id": "194023",
+          "title": "Title Screen Crewmates (Old Version)",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/194023/"
+        },
+        {
+          "id": "144414",
+          "title": "Title Screen Crewmates (Oldest Version)",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/144414/"
+        },
+        {
+          "id": "213274",
+          "title": "Vitals",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/213274/"
+        }
+      ]
+    },
+    {
+      "name": "Unused Content",
+      "items": [
+        {
+          "id": "457503",
+          "title": "Outro",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/457503/"
+        },
+        {
+          "id": "570892",
+          "title": "Xbox Buttons (Unused)",
+          "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/570892/"
+        }
+      ]
+    }
+  ],
+  "downloads": {
+    "171561": {
+      "title": "Player (Base, Horse Mode)",
+      "section": "Playable Characters",
+      "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/171561/",
+      "path": "C:\\Users\\user\\Downloads\\Spriters Resource\\PC - Computer\\Among Us\\Playable Characters\\Player (Base, Horse Mode)"
+    },
+    "157129": {
+      "title": "Player (Base, New Version)",
+      "section": "Playable Characters",
+      "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/157129/",
+      "path": "C:\\Users\\user\\Downloads\\Spriters Resource\\PC - Computer\\Among Us\\Playable Characters\\Player (Base, New Version)"
+    },
+    "139386": {
+      "title": "Player (Base, Old Version)",
+      "section": "Playable Characters",
+      "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/139386/",
+      "path": "C:\\Users\\user\\Downloads\\Spriters Resource\\PC - Computer\\Among Us\\Playable Characters\\Player (Base, Old Version)"
+    },
+    "194021": {
+      "title": "Seeker",
+      "section": "Playable Characters",
+      "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/194021/",
+      "path": "C:\\Users\\user\\Downloads\\Spriters Resource\\PC - Computer\\Among Us\\Playable Characters\\Seeker"
+    },
+    "155786": {
+      "title": "Alien (New Version)",
+      "section": "Death Animations",
+      "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/155786/",
+      "path": "C:\\Users\\user\\Downloads\\Spriters Resource\\PC - Computer\\Among Us\\Death Animations\\Alien (New Version).png"
+    },
+    "139385": {
+      "title": "Alien (Old Version)",
+      "section": "Death Animations",
+      "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/139385/",
+      "path": "C:\\Users\\user\\Downloads\\Spriters Resource\\PC - Computer\\Among Us\\Death Animations\\Alien (Old Version).png"
+    },
+    "155802": {
+      "title": "Gun (New Version)",
+      "section": "Death Animations",
+      "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/155802/",
+      "path": "C:\\Users\\user\\Downloads\\Spriters Resource\\PC - Computer\\Among Us\\Death Animations\\Gun (New Version).png"
+    },
+    "139384": {
+      "title": "Gun (Old Version)",
+      "section": "Death Animations",
+      "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/139384/",
+      "path": "C:\\Users\\user\\Downloads\\Spriters Resource\\PC - Computer\\Among Us\\Death Animations\\Gun (Old Version).png"
+    },
+    "197696": {
+      "title": "Knife Stab (New Version)",
+      "section": "Death Animations",
+      "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/197696/",
+      "path": "C:\\Users\\user\\Downloads\\Spriters Resource\\PC - Computer\\Among Us\\Death Animations\\Knife Stab (New Version).png"
+    },
+    "139489": {
+      "title": "Knife Stab (Old Version)",
+      "section": "Death Animations",
+      "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/139489/",
+      "path": "C:\\Users\\user\\Downloads\\Spriters Resource\\PC - Computer\\Among Us\\Death Animations\\Knife Stab (Old Version).png"
+    },
+    "155772": {
+      "title": "Neck Snap (New Version)",
+      "section": "Death Animations",
+      "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/155772/",
+      "path": "C:\\Users\\user\\Downloads\\Spriters Resource\\PC - Computer\\Among Us\\Death Animations\\Neck Snap (New Version).png"
+    },
+    "143426": {
+      "title": "Neck Snap (Old Version)",
+      "section": "Death Animations",
+      "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/143426/",
+      "path": "C:\\Users\\user\\Downloads\\Spriters Resource\\PC - Computer\\Among Us\\Death Animations\\Neck Snap (Old Version).png"
+    },
+    "151539": {
+      "title": "Right Hand Man Blast",
+      "section": "Death Animations",
+      "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/151539/",
+      "path": "C:\\Users\\user\\Downloads\\Spriters Resource\\PC - Computer\\Among Us\\Death Animations\\Right Hand Man Blast.png"
+    },
+    "144652": {
+      "title": "The Skeld: Admin",
+      "section": "Backgrounds (The Skeld)",
+      "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/144652/",
+      "path": "C:\\Users\\user\\Downloads\\Spriters Resource\\PC - Computer\\Among Us\\Backgrounds (The Skeld)\\The Skeld_ Admin.png"
+    },
+    "141948": {
+      "title": "The Skeld: Cafeteria",
+      "section": "Backgrounds (The Skeld)",
+      "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/141948/",
+      "path": "C:\\Users\\user\\Downloads\\Spriters Resource\\PC - Computer\\Among Us\\Backgrounds (The Skeld)\\The Skeld_ Cafeteria.png"
+    },
+    "143518": {
+      "title": "The Skeld: Cafeteria, Upper Engine, Medbay Hallway",
+      "section": "Backgrounds (The Skeld)",
+      "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/143518/",
+      "path": "C:\\Users\\user\\Downloads\\Spriters Resource\\PC - Computer\\Among Us\\Backgrounds (The Skeld)\\The Skeld_ Cafeteria, Upper Engine, Medbay Hallway.png"
+    },
+    "143432": {
+      "title": "The Skeld: Communications",
+      "section": "Backgrounds (The Skeld)",
+      "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/143432/",
+      "path": "C:\\Users\\user\\Downloads\\Spriters Resource\\PC - Computer\\Among Us\\Backgrounds (The Skeld)\\The Skeld_ Communications.png"
+    },
+    "143399": {
+      "title": "The Skeld: Electrical",
+      "section": "Backgrounds (The Skeld)",
+      "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/143399/",
+      "path": "C:\\Users\\user\\Downloads\\Spriters Resource\\PC - Computer\\Among Us\\Backgrounds (The Skeld)\\The Skeld_ Electrical.png"
+    },
+    "144651": {
+      "title": "The Skeld: Engines",
+      "section": "Backgrounds (The Skeld)",
+      "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/144651/",
+      "path": "C:\\Users\\user\\Downloads\\Spriters Resource\\PC - Computer\\Among Us\\Backgrounds (The Skeld)\\The Skeld_ Engines.png"
+    },
+    "144367": {
+      "title": "The Skeld: Medbay",
+      "section": "Backgrounds (The Skeld)",
+      "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/144367/",
+      "path": "C:\\Users\\user\\Downloads\\Spriters Resource\\PC - Computer\\Among Us\\Backgrounds (The Skeld)\\The Skeld_ Medbay.png"
+    },
+    "143536": {
+      "title": "The Skeld: Navigation",
+      "section": "Backgrounds (The Skeld)",
+      "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/143536/",
+      "path": "C:\\Users\\user\\Downloads\\Spriters Resource\\PC - Computer\\Among Us\\Backgrounds (The Skeld)\\The Skeld_ Navigation.png"
+    },
+    "145433": {
+      "title": "The Skeld: O2",
+      "section": "Backgrounds (The Skeld)",
+      "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/145433/",
+      "path": "C:\\Users\\user\\Downloads\\Spriters Resource\\PC - Computer\\Among Us\\Backgrounds (The Skeld)\\The Skeld_ O2.png"
+    },
+    "144366": {
+      "title": "The Skeld: O2, Navigation and Shields Hallway",
+      "section": "Backgrounds (The Skeld)",
+      "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/144366/",
+      "path": "C:\\Users\\user\\Downloads\\Spriters Resource\\PC - Computer\\Among Us\\Backgrounds (The Skeld)\\The Skeld_ O2, Navigation and Shields Hallway.png"
+    },
+    "147552": {
+      "title": "The Skeld: Reactor",
+      "section": "Backgrounds (The Skeld)",
+      "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/147552/",
+      "path": "C:\\Users\\user\\Downloads\\Spriters Resource\\PC - Computer\\Among Us\\Backgrounds (The Skeld)\\The Skeld_ Reactor.png"
+    },
+    "144033": {
+      "title": "The Skeld: Reactor, Security, Engines Hallway Cross",
+      "section": "Backgrounds (The Skeld)",
+      "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/144033/",
+      "path": "C:\\Users\\user\\Downloads\\Spriters Resource\\PC - Computer\\Among Us\\Backgrounds (The Skeld)\\The Skeld_ Reactor, Security, Engines Hallway Cross.png"
+    },
+    "143517": {
+      "title": "The Skeld: Security",
+      "section": "Backgrounds (The Skeld)",
+      "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/143517/",
+      "path": "C:\\Users\\user\\Downloads\\Spriters Resource\\PC - Computer\\Among Us\\Backgrounds (The Skeld)\\The Skeld_ Security.png"
+    },
+    "145664": {
+      "title": "The Skeld: Shields",
+      "section": "Backgrounds (The Skeld)",
+      "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/145664/",
+      "path": "C:\\Users\\user\\Downloads\\Spriters Resource\\PC - Computer\\Among Us\\Backgrounds (The Skeld)\\The Skeld_ Shields.png"
+    },
+    "143431": {
+      "title": "The Skeld: Storage",
+      "section": "Backgrounds (The Skeld)",
+      "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/143431/",
+      "path": "C:\\Users\\user\\Downloads\\Spriters Resource\\PC - Computer\\Among Us\\Backgrounds (The Skeld)\\The Skeld_ Storage.png"
+    },
+    "143519": {
+      "title": "The Skeld: Storage, Shield, Communications Hallway",
+      "section": "Backgrounds (The Skeld)",
+      "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/143519/",
+      "path": "C:\\Users\\user\\Downloads\\Spriters Resource\\PC - Computer\\Among Us\\Backgrounds (The Skeld)\\The Skeld_ Storage, Shield, Communications Hallway.png"
+    },
+    "145106": {
+      "title": "The Skeld: Weapons",
+      "section": "Backgrounds (The Skeld)",
+      "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/145106/",
+      "path": "C:\\Users\\user\\Downloads\\Spriters Resource\\PC - Computer\\Among Us\\Backgrounds (The Skeld)\\The Skeld_ Weapons.png"
+    },
+    "143377": {
+      "title": "Dropship Lobby",
+      "section": "Backgrounds (Miscellaneous)",
+      "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/143377/",
+      "path": "C:\\Users\\user\\Downloads\\Spriters Resource\\PC - Computer\\Among Us\\Backgrounds (Miscellaneous)\\Dropship Lobby.png"
+    },
+    "143574": {
+      "title": "DVD Screen",
+      "section": "Background Assets",
+      "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/143574/",
+      "path": "C:\\Users\\user\\Downloads\\Spriters Resource\\PC - Computer\\Among Us\\Background Assets\\DVD Screen.png"
+    },
+    "144585": {
+      "title": "Halloween Elements",
+      "section": "Background Assets",
+      "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/144585/",
+      "path": "C:\\Users\\user\\Downloads\\Spriters Resource\\PC - Computer\\Among Us\\Background Assets\\Halloween Elements.png"
+    },
+    "146456": {
+      "title": "Hull Assets",
+      "section": "Background Assets",
+      "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/146456/",
+      "path": "C:\\Users\\user\\Downloads\\Spriters Resource\\PC - Computer\\Among Us\\Background Assets\\Hull Assets.png"
+    },
+    "144588": {
+      "title": "Medbay Scan",
+      "section": "Background Assets",
+      "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/144588/",
+      "path": "C:\\Users\\user\\Downloads\\Spriters Resource\\PC - Computer\\Among Us\\Background Assets\\Medbay Scan.png"
+    },
+    "143405": {
+      "title": "Vent",
+      "section": "Background Assets",
+      "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/143405/",
+      "path": "C:\\Users\\user\\Downloads\\Spriters Resource\\PC - Computer\\Among Us\\Background Assets\\Vent.png"
+    },
+    "139892": {
+      "title": "Discuss",
+      "section": "Events",
+      "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/139892/",
+      "path": "C:\\Users\\user\\Downloads\\Spriters Resource\\PC - Computer\\Among Us\\Events\\Discuss.png"
+    },
+    "472639": {
+      "title": "Emergency Meeting/Body Reported",
+      "section": "Events",
+      "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/472639/",
+      "path": "C:\\Users\\user\\Downloads\\Spriters Resource\\PC - Computer\\Among Us\\Events\\Emergency Meeting - Body Reported.png"
+    },
+    "570753": {
+      "title": "SHHHHHHH!",
+      "section": "Events",
+      "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/570753/",
+      "path": "C:\\Users\\user\\Downloads\\Spriters Resource\\PC - Computer\\Among Us\\Events\\SHHHHHHH!.png"
+    },
+    "139891": {
+      "title": "SHHHHHHH! (Old Version)",
+      "section": "Events",
+      "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/139891/",
+      "path": "C:\\Users\\user\\Downloads\\Spriters Resource\\PC - Computer\\Among Us\\Events\\SHHHHHHH! (Old Version).png"
+    },
+    "144587": {
+      "title": "Voting Screen and Chat",
+      "section": "Events",
+      "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/144587/",
+      "path": "C:\\Users\\user\\Downloads\\Spriters Resource\\PC - Computer\\Among Us\\Events\\Voting Screen and Chat.png"
+    },
+    "154559": {
+      "title": "BurgerTask",
+      "section": "Tasks (Airship)",
+      "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/154559/",
+      "path": "C:\\Users\\user\\Downloads\\Spriters Resource\\PC - Computer\\Among Us\\Tasks (Airship)\\BurgerTask.png"
+    },
+    "156327": {
+      "title": "Shower Task",
+      "section": "Tasks (Airship)",
+      "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/156327/",
+      "path": "C:\\Users\\user\\Downloads\\Spriters Resource\\PC - Computer\\Among Us\\Tasks (Airship)\\Shower Task.png"
+    },
+    "154595": {
+      "title": "Towel Task",
+      "section": "Tasks (Airship)",
+      "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/154595/",
+      "path": "C:\\Users\\user\\Downloads\\Spriters Resource\\PC - Computer\\Among Us\\Tasks (Airship)\\Towel Task.png"
+    },
+    "570754": {
+      "title": "PlayStation Save Icons",
+      "section": "Console-Exclusive Content",
+      "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/570754/",
+      "path": "C:\\Users\\user\\Downloads\\Spriters Resource\\PC - Computer\\Among Us\\Console-Exclusive Content\\PlayStation Save Icons.png"
+    },
+    "570878": {
+      "title": "PS4 Buttons",
+      "section": "Console-Exclusive Content",
+      "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/570878/",
+      "path": "C:\\Users\\user\\Downloads\\Spriters Resource\\PC - Computer\\Among Us\\Console-Exclusive Content\\PS4 Buttons.png"
+    },
+    "570886": {
+      "title": "PS5 Buttons",
+      "section": "Console-Exclusive Content",
+      "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/570886/",
+      "path": "C:\\Users\\user\\Downloads\\Spriters Resource\\PC - Computer\\Among Us\\Console-Exclusive Content\\PS5 Buttons.png"
+    },
+    "214071": {
+      "title": "Switch Buttons",
+      "section": "Console-Exclusive Content",
+      "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/214071/",
+      "path": "C:\\Users\\user\\Downloads\\Spriters Resource\\PC - Computer\\Among Us\\Console-Exclusive Content\\Switch Buttons.png"
+    },
+    "570889": {
+      "title": "Xbox Buttons",
+      "section": "Console-Exclusive Content",
+      "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/570889/",
+      "path": "C:\\Users\\user\\Downloads\\Spriters Resource\\PC - Computer\\Among Us\\Console-Exclusive Content\\Xbox Buttons.png"
+    },
+    "186141": {
+      "title": "Account Icon",
+      "section": "Miscellaneous",
+      "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/186141/",
+      "path": "C:\\Users\\user\\Downloads\\Spriters Resource\\PC - Computer\\Among Us\\Miscellaneous\\Account Icon.png"
+    },
+    "596545": {
+      "title": "Achievements",
+      "section": "Miscellaneous",
+      "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/596545/",
+      "path": "C:\\Users\\user\\Downloads\\Spriters Resource\\PC - Computer\\Among Us\\Miscellaneous\\Achievements"
+    },
+    "151637": {
+      "title": "Airship Location Selection",
+      "section": "Miscellaneous",
+      "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/151637/",
+      "path": "C:\\Users\\user\\Downloads\\Spriters Resource\\PC - Computer\\Among Us\\Miscellaneous\\Airship Location Selection.png"
+    },
+    "570731": {
+      "title": "Application Icon",
+      "section": "Miscellaneous",
+      "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/570731/",
+      "path": "C:\\Users\\user\\Downloads\\Spriters Resource\\PC - Computer\\Among Us\\Miscellaneous\\Application Icon.png"
+    },
+    "139908": {
+      "title": "Application Icon (Old Version)",
+      "section": "Miscellaneous",
+      "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/139908/",
+      "path": "C:\\Users\\user\\Downloads\\Spriters Resource\\PC - Computer\\Among Us\\Miscellaneous\\Application Icon (Old Version).png"
+    },
+    "194022": {
+      "title": "Arrow",
+      "section": "Miscellaneous",
+      "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/194022/",
+      "path": "C:\\Users\\user\\Downloads\\Spriters Resource\\PC - Computer\\Among Us\\Miscellaneous\\Arrow.png"
+    },
+    "139872": {
+      "title": "Buttons & Menu Elements",
+      "section": "Miscellaneous",
+      "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/139872/",
+      "path": "C:\\Users\\user\\Downloads\\Spriters Resource\\PC - Computer\\Among Us\\Miscellaneous\\Buttons & Menu Elements.png"
+    },
+    "199724": {
+      "title": "Cosmicube Icons",
+      "section": "Miscellaneous",
+      "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/199724/",
+      "path": "C:\\Users\\user\\Downloads\\Spriters Resource\\PC - Computer\\Among Us\\Miscellaneous\\Cosmicube Icons.png"
+    },
+    "472571": {
+      "title": "Currencies",
+      "section": "Miscellaneous",
+      "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/472571/",
+      "path": "C:\\Users\\user\\Downloads\\Spriters Resource\\PC - Computer\\Among Us\\Miscellaneous\\Currencies.png"
+    },
+    "144636": {
+      "title": "Emergency Meeting Button",
+      "section": "Miscellaneous",
+      "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/144636/",
+      "path": "C:\\Users\\user\\Downloads\\Spriters Resource\\PC - Computer\\Among Us\\Miscellaneous\\Emergency Meeting Button.png"
+    },
+    "147019": {
+      "title": "Facebook and Discord Logos",
+      "section": "Miscellaneous",
+      "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/147019/",
+      "path": "C:\\Users\\user\\Downloads\\Spriters Resource\\PC - Computer\\Among Us\\Miscellaneous\\Facebook and Discord Logos.png"
+    },
+    "208840": {
+      "title": "Font",
+      "section": "Miscellaneous",
+      "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/208840/",
+      "path": "C:\\Users\\user\\Downloads\\Spriters Resource\\PC - Computer\\Among Us\\Miscellaneous\\Font.png"
+    },
+    "146483": {
+      "title": "How To Play",
+      "section": "Miscellaneous",
+      "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/146483/",
+      "path": "C:\\Users\\user\\Downloads\\Spriters Resource\\PC - Computer\\Among Us\\Miscellaneous\\How To Play"
+    },
+    "145108": {
+      "title": "Innersloth Logo",
+      "section": "Miscellaneous",
+      "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/145108/",
+      "path": "C:\\Users\\user\\Downloads\\Spriters Resource\\PC - Computer\\Among Us\\Miscellaneous\\Innersloth Logo.png"
+    },
+    "140144": {
+      "title": "Map Banners",
+      "section": "Miscellaneous",
+      "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/140144/",
+      "path": "C:\\Users\\user\\Downloads\\Spriters Resource\\PC - Computer\\Among Us\\Miscellaneous\\Map Banners.png"
+    },
+    "139904": {
+      "title": "Maps",
+      "section": "Miscellaneous",
+      "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/139904/",
+      "path": "C:\\Users\\user\\Downloads\\Spriters Resource\\PC - Computer\\Among Us\\Miscellaneous\\Maps.png"
+    },
+    "144755": {
+      "title": "Mira HQ Doorlog",
+      "section": "Miscellaneous",
+      "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/144755/",
+      "path": "C:\\Users\\user\\Downloads\\Spriters Resource\\PC - Computer\\Among Us\\Miscellaneous\\Mira HQ Doorlog.png"
+    },
+    "199817": {
+      "title": "Mobile Joystick",
+      "section": "Miscellaneous",
+      "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/199817/",
+      "path": "C:\\Users\\user\\Downloads\\Spriters Resource\\PC - Computer\\Among Us\\Miscellaneous\\Mobile Joystick.png"
+    },
+    "172631": {
+      "title": "Nameplates",
+      "section": "Miscellaneous",
+      "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/172631/",
+      "path": "C:\\Users\\user\\Downloads\\Spriters Resource\\PC - Computer\\Among Us\\Miscellaneous\\Nameplates.png"
+    },
+    "214072": {
+      "title": "PlayEveryWare Logo",
+      "section": "Miscellaneous",
+      "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/214072/",
+      "path": "C:\\Users\\user\\Downloads\\Spriters Resource\\PC - Computer\\Among Us\\Miscellaneous\\PlayEveryWare Logo.png"
+    },
+    "457339": {
+      "title": "Star Assets",
+      "section": "Miscellaneous",
+      "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/457339/",
+      "path": "C:\\Users\\user\\Downloads\\Spriters Resource\\PC - Computer\\Among Us\\Miscellaneous\\Star Assets.png"
+    },
+    "457338": {
+      "title": "Store Assets",
+      "section": "Miscellaneous",
+      "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/457338/",
+      "path": "C:\\Users\\user\\Downloads\\Spriters Resource\\PC - Computer\\Among Us\\Miscellaneous\\Store Assets.png"
+    },
+    "141567": {
+      "title": "Tasks",
+      "section": "Miscellaneous",
+      "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/141567/",
+      "path": "C:\\Users\\user\\Downloads\\Spriters Resource\\PC - Computer\\Among Us\\Miscellaneous\\Tasks"
+    },
+    "269576": {
+      "title": "Title Screen Crewmates",
+      "section": "Miscellaneous",
+      "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/269576/",
+      "path": "C:\\Users\\user\\Downloads\\Spriters Resource\\PC - Computer\\Among Us\\Miscellaneous\\Title Screen Crewmates.png"
+    },
+    "194023": {
+      "title": "Title Screen Crewmates (Old Version)",
+      "section": "Miscellaneous",
+      "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/194023/",
+      "path": "C:\\Users\\user\\Downloads\\Spriters Resource\\PC - Computer\\Among Us\\Miscellaneous\\Title Screen Crewmates (Old Version).png"
+    },
+    "144414": {
+      "title": "Title Screen Crewmates (Oldest Version)",
+      "section": "Miscellaneous",
+      "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/144414/",
+      "path": "C:\\Users\\user\\Downloads\\Spriters Resource\\PC - Computer\\Among Us\\Miscellaneous\\Title Screen Crewmates (Oldest Version).png"
+    },
+    "213274": {
+      "title": "Vitals",
+      "section": "Miscellaneous",
+      "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/213274/",
+      "path": "C:\\Users\\user\\Downloads\\Spriters Resource\\PC - Computer\\Among Us\\Miscellaneous\\Vitals.png"
+    },
+    "457503": {
+      "title": "Outro",
+      "section": "Unused Content",
+      "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/457503/",
+      "path": "C:\\Users\\user\\Downloads\\Spriters Resource\\PC - Computer\\Among Us\\Unused Content\\Outro.png"
+    },
+    "570892": {
+      "title": "Xbox Buttons (Unused)",
+      "section": "Unused Content",
+      "url": "https://www.spriters-resource.com/pc_computer/amongus/asset/570892/",
+      "path": "C:\\Users\\user\\Downloads\\Spriters Resource\\PC - Computer\\Among Us\\Unused Content\\Xbox Buttons (Unused).png"
+    }
+  }
+}

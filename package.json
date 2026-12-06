@@ -1,0 +1,13 @@
+{
+  "name": "among-us-past-tense",
+  "version": "1.0.0",
+  "description": "Educational Past Tense Mystery Game - Among Us x Ace Attorney",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "socket.io": "^4.7.5"
+  }
+}
